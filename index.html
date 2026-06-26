@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal SDE Learning Roadmap — Track your full-stack software development journey from basics to advanced, with timelines, resources, and progress tracking." />
   <title>SDE Roadmap — Full Stack Learning Dashboard</title>
+
+  <meta name="theme-color" content="#a78bfa" />
+  <link rel="manifest" href="manifest.json" />
+  
+  <!-- Open Graph / SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SDE Roadmap — Master Full-Stack Engineering" />
+  <meta property="og:description" content="A highly structured, interactive roadmap that takes you from HTML basics to shipping production-grade SaaS applications. Track your progress with Cloud Sync and AI Tutors." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" />
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="SDE Roadmap — Master Full-Stack Engineering" />
+  <meta property="twitter:description" content="A highly structured, interactive roadmap that takes you from HTML basics to shipping production-grade SaaS applications." />
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" />
+
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
 </head>
@@ -18,134 +34,142 @@
     <div class="bg-grid"></div>
   </div>
 
-  <div class="app">
-
-    <!-- ── Navigation ──────────────────────────────────────── -->
-    <nav class="nav" id="main-nav">
-      <div class="container nav__inner">
-        <a href="#" class="nav__brand">
-          <div class="nav__logo">S</div>
-          <div class="nav__title"><span>SDE</span> Roadmap</div>
-        </a>
-        <div class="nav__actions">
-          <button class="nav__icon-btn" id="btn-theme-toggle" title="Toggle Light/Dark Theme">☀️</button>
-          <div class="nav__dropdown">
-            <button class="nav__icon-btn" id="btn-settings" title="Settings">⚙️</button>
-            <div class="nav__dropdown-menu" id="settings-menu">
-              <button class="nav__dropdown-item" id="btn-export">💾 Export Data</button>
-              <button class="nav__dropdown-item" id="btn-import">📂 Import Data</button>
-              <div class="nav__dropdown-divider"></div>
-              <button class="nav__dropdown-item text-danger" id="btn-reset">⚠️ Reset Progress</button>
-            </div>
-            <input type="file" id="file-import" accept=".json" style="display:none;" />
+  <!-- ── Top Navigation ──────────────────────────────────── -->
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="#" class="nav__brand">
+        <div class="nav__logo">S</div>
+        <div class="nav__title"><span>SDE</span> Roadmap</div>
+      </a>
+      
+      <div class="nav__progress">
+        <div class="nav__progress-text"><span id="nav-pct">0%</span> complete</div>
+        <div class="nav__progress-bar"><div class="nav__progress-fill" id="nav-fill" style="width:0%"></div></div>
+      </div>
+      
+      <div class="nav__actions" id="auth-actions" style="display:none;">
+        <span id="user-email" style="font-size: 13px; color: var(--text-muted); margin-right: 12px;"></span>
+        <button class="btn btn--outline" id="btn-logout" title="Log out">Log Out</button>
+      </div>
+      <div class="nav__actions" id="main-actions" style="display:none;">
+        <button class="nav__icon-btn" id="btn-theme-toggle" title="Toggle Light/Dark Theme">☀️</button>
+        <div class="nav__dropdown">
+          <button class="nav__icon-btn" id="btn-settings" title="Settings">⚙️</button>
+          <div class="nav__dropdown-menu" id="settings-menu">
+            <button class="nav__dropdown-item" id="btn-export">💾 Export Data</button>
+            <button class="nav__dropdown-item" id="btn-import">📂 Import Data</button>
+            <div class="nav__dropdown-divider"></div>
+            <button class="nav__dropdown-item text-danger" id="btn-reset">⚠️ Reset Progress</button>
           </div>
-          <div class="nav__progress-mini" id="nav-progress">
-            <strong id="nav-pct">0%</strong> complete
-          </div>
+          <input type="file" id="file-import" accept=".json" style="display:none;" />
         </div>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <!-- ── Hero ────────────────────────────────────────────── -->
+  <nav id="timeline-nav" class="timeline-nav container"></nav>
+
+  <!-- ── Main Content Area ───────────────────────────────── -->
+  <main class="main-content" style="padding-top: 20px;">
+    
+    <!-- ── Hero / Stats ────────────────────────────────── -->
     <header class="hero">
-      <div class="container">
-        <div class="hero__badge">Full-Stack Software Development</div>
-        <h1 class="hero__title">
-          Master<br />
-          <span class="hero__title-gradient">Software Engineering</span>
-        </h1>
-        <p class="hero__subtitle">
-          Your personal roadmap from HTML basics to production-grade SaaS.
-          Track every topic, hit your deadlines, and ship real projects.
-        </p>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">
+            Master <span class="hero__title-gradient">Software Engineering</span>
+          </h1>
+          <p class="hero__subtitle">Your personal roadmap from HTML basics to production-grade SaaS.</p>
+        </div>
+        <div class="stats" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__icon">📚</div>
+            <div class="stat-card__value" id="stat-total"><div class="skeleton skeleton-stat"></div></div>
+            <div class="stat-card__label">Total Topics</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">✅</div>
+            <div class="stat-card__value" id="stat-done"><div class="skeleton skeleton-stat"></div></div>
+            <div class="stat-card__label">Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">🎯</div>
+            <div class="stat-card__value" id="stat-current"><div class="skeleton skeleton-stat"></div></div>
+            <div class="stat-card__label">Current Phase</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">⏳</div>
+            <div class="stat-card__value" id="stat-weeks"><div class="skeleton skeleton-stat"></div></div>
+            <div class="stat-card__label">Weeks</div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main class="container">
-
-      <!-- ── Stats ───────────────────────────────────────── -->
-      <div class="stats" id="stats-grid">
-        <div class="stat-card">
-          <div class="stat-card__icon">📚</div>
-          <div class="stat-card__value" id="stat-total">0</div>
-          <div class="stat-card__label">Total Topics</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card__icon">✅</div>
-          <div class="stat-card__value" id="stat-done">0</div>
-          <div class="stat-card__label">Completed</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card__icon">📅</div>
-          <div class="stat-card__value" id="stat-weeks">34</div>
-          <div class="stat-card__label">Total Weeks</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card__icon">🎯</div>
-          <div class="stat-card__value" id="stat-current">—</div>
-          <div class="stat-card__label">Current Phase</div>
-        </div>
-      </div>
-
-      <!-- ── Heatmap ─────────────────────────────────────── -->
+    <!-- ── Top Controls & Heatmap ──────────────────────── -->
+    <div class="container top-controls">
       <div class="heatmap-section">
         <div class="heatmap-header">
           <div class="heatmap-title">Learning Consistency</div>
           <div class="heatmap-streak" id="heatmap-streak">0 Day Streak 🔥</div>
         </div>
         <div class="heatmap-container" id="heatmap-grid">
-          <!-- Rendered via JS -->
+          <div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div><div class="skeleton skeleton-heatmap-cell"></div>
         </div>
       </div>
 
-      <!-- ── Overall Progress ────────────────────────────── -->
-      <div class="overall-progress">
-        <div class="overall-progress__header">
-          <div class="overall-progress__title">Overall Progress</div>
-          <div class="overall-progress__pct" id="overall-pct">0%</div>
-        </div>
-        <div class="overall-progress__bar">
-          <div class="overall-progress__fill" id="overall-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- ── View Controls ───────────────────────────────── -->
       <div class="view-controls">
-        <div class="view-toggle" id="view-toggle">
-          <button class="view-toggle__btn view-toggle__btn--active" data-view="detailed" id="btn-view-detailed">
-            📋 Detailed
-          </button>
-          <button class="view-toggle__btn" data-view="timeline" id="btn-view-timeline">
-            📊 Timeline
-          </button>
-        </div>
         <div class="filter-group" id="filter-group">
           <button class="filter-btn filter-btn--active" data-filter="all" id="filter-all">All</button>
           <button class="filter-btn" data-filter="pending" id="filter-pending">Pending</button>
           <button class="filter-btn" data-filter="completed" id="filter-completed">Completed</button>
         </div>
+        <!-- Hidden toggle for timeline logic fallback -->
+        <div class="view-toggle hidden" id="view-toggle">
+          <button class="view-toggle__btn view-toggle__btn--active" data-view="detailed" id="btn-view-detailed">📋 Detailed</button>
+          <button class="view-toggle__btn" data-view="timeline" id="btn-view-timeline">📊 Timeline</button>
+        </div>
       </div>
+    </div>
 
-      <!-- ── Timeline Navigation (phases pills) ──────────── -->
-      <div class="timeline-nav" id="timeline-nav"></div>
+    <!-- ── Topics Table Area ───────────────────────────── -->
+    <div class="container" id="content-area">
+      <!-- Generated by app.js -->
+    </div>
 
-      <!-- ── Main Content Area ───────────────────────────── -->
-      <div id="content-area"></div>
-
-    </main>
-
-    <!-- ── Footer ──────────────────────────────────────────── -->
-    <footer class="footer">
-      <div class="container footer__inner">
-        <div class="footer__text">
-          Built for <a href="#">Personal Learning</a> · Phase 4 — Full Stack Domain Skills
-        </div>
-        <div class="footer__built">
-          Jun 2026 — Feb 2027 · 34 weeks
-        </div>
+    <!-- ── Footer ──────────────────────────────────────── -->
+    <footer class="footer container">
+      <div class="footer__inner">
+        <div class="footer__text">Built for Personal Learning</div>
+        <div class="footer__built">Jun 2026 — Feb 2027 · 34 weeks</div>
       </div>
     </footer>
+  </main>
 
+  <!-- ── AI Explain Modal ──────────────────────────────────── -->
+  <div class="modal-overlay" id="ai-modal">
+    <div class="modal modal--large" style="border: 1px solid var(--accent-cyan); box-shadow: 0 0 20px rgba(45, 212, 191, 0.2);">
+      <div class="modal__header">
+        <div class="modal__title" style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:20px;">🧠</span> AI Explanation: <span id="ai-topic-title" style="background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></span>
+        </div>
+        <button class="modal__close" id="ai-close">&times;</button>
+      </div>
+      <div class="modal__body" id="ai-content" style="min-height: 150px; color: var(--text-primary); line-height: 1.7;">
+        <!-- AI content streams here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── AI Suggestion Panel ───────────────────────────────── -->
+  <div class="ai-suggestion-panel" id="ai-suggestion-panel">
+    <div class="ai-suggestion-header">
+      <span class="ai-suggestion-title">✨ Next Steps</span>
+      <button class="ai-suggestion-close" id="ai-suggestion-close">&times;</button>
+    </div>
+    <div class="ai-suggestion-body" id="ai-suggestion-body">
+      <!-- AI suggestions stream here -->
+    </div>
   </div>
 
   <!-- ── Toast Container ───────────────────────────────────── -->
@@ -207,9 +231,41 @@
     </div>
   </div>
 
+  <!-- ── Authentication Modal ──────────────────────────────── -->
+  <div class="auth-page" id="auth-modal">
+    <div class="auth-glass-card">
+      <div class="auth-brand-center">
+        <div class="logo">S</div>
+        <span>SDE Roadmap</span>
+      </div>
+      
+      <h2 class="auth-title" id="auth-title">Welcome Back</h2>
+      <p class="auth-subtitle" id="auth-subtitle">Log in to continue your journey.</p>
+      
+      <form id="auth-form" class="auth-form">
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="auth-email" required placeholder="you@example.com" autocomplete="username" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div id="auth-error" class="auth-error"></div>
+        <button type="submit" class="auth-btn-primary" id="btn-submit">Log In</button>
+      </form>
+      
+      <div class="auth-switch">
+        <span id="auth-switch-text">Don't have an account?</span> 
+        <button type="button" id="btn-toggle-auth" class="auth-btn-link">Sign Up</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
   <!-- ── Scripts ───────────────────────────────────────────── -->
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  
+  <script type="module" src="app.js"></script>
 
 </body>
 </html>

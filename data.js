@@ -2,7 +2,7 @@
 // SDE Learning Roadmap — Data Module
 // ============================================================
 
-const ROADMAP_DATA = [
+export const ROADMAP_DATA = [
   // ── Phase 1 ──────────────────────────────────────────────
   {
     id: "html-css",
